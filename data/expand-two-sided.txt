@@ -1,0 +1,23 @@
+# python3 -I code/expand_two_sided.py   (K = 12, 13, 13; exact integer arithmetic)
+# box 12x21 sites [(5, 10), (6, 10)] K=12 edges=471: 96s
+# box 11x17 sites [(4, 8), (6, 8)] K=12 edges=346: 41s
+t(e)-t(2e) lower: 2q^6 - 1q^7 + 13q^8 - 16q^9 + 62q^10 - 109q^11 + 293q^12 + O(q^13)
+t(e)-t(2e) upper: 2q^6 - 1q^7 + 13q^8 - 16q^9 + 62q^10 - 107q^11 + 309q^12 + O(q^13)
+t(e)-t(2e) = 2q^6 - 1q^7 + 13q^8 - 16q^9 + 62q^10 + O(q^11)   (bounds differ first at q^11)
+
+# box 13x23 sites [(6, 8), (6, 10), (6, 11), (6, 13)] K=13 edges=562: 368s
+t(2e)-t(3e) lower: 2q^8 - 2q^9 + 24q^10 - 31q^11 + 150q^12 - 273q^13 + O(q^14)
+t(2e)-t(3e) upper: 2q^8 - 2q^9 + 24q^10 - 31q^11 + 150q^12 - 272q^13 + O(q^14)
+t(2e)-t(3e) = 2q^8 - 2q^9 + 24q^10 - 31q^11 + 150q^12 + O(q^13)   (bounds differ first at q^13)
+
+# box 7x23 sites [(3, 8), (3, 10), (3, 11), (3, 13)] K=13 edges=292: 9s
+t(2e)-t(3e) [7x23] lower: 2q^8 - 2q^9 + 24q^10 - 35q^11 + 104q^12 - 531q^13 + O(q^14)
+t(2e)-t(3e) [7x23] upper: 1q^7 + 14q^8 + 66q^9 + 242q^10 + 329q^11 + 79q^12 - 2239q^13 + O(q^14)
+t(2e)-t(3e) [7x23] = 0 + O(q^7)   (bounds differ first at q^7)
+
+# box 15x15 sites [(5, 7), (8, 7), (9, 7)] K=13 edges=420: 692s
+t(3e)-t(4e) lower: 2q^10 - 3q^11 + 39q^12 - 56q^13 + O(q^14)
+t(3e)-t(4e) upper: 2q^10 - 3q^11 + 39q^12 - 53q^13 + O(q^14)
+t(3e)-t(4e) = 2q^10 - 3q^11 + 39q^12 + O(q^13)   (bounds differ first at q^13)
+
+

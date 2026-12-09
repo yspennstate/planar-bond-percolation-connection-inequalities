@@ -1,0 +1,6 @@
+q 1/20 n 14 ratio at most 0.829497
+q 1/50 n 60 ratio at most 0.974768
+q 1/100 n 150 ratio at most 0.902865
+q 1/1000 n 2480 ratio at most 0.998961
+radial lower 181/10000000 upper 151986839/9100000000000
+thin-strip expansions d=2..4 and n=1..12, greedy side probabilities and ladder propagation passed

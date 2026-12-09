@@ -1,0 +1,7 @@
+# Strict inequalities between connection probabilities of nearby vertices in planar bond percolation
+
+Yitzchak Shmalo
+
+Let t_p(z) be the probability that the origin and z are connected in independent bond percolation with parameter p on the square lattice, and let e=(1,0). We prove that for every 0<p<1, t_p(e)-t_p(z)>p(1-p)^6 for every z in Z^2 with |z|_1>=2, and t_p(2e)-t_p(3e)>p^2(1-p)^8. In particular t_p(e)>t_p(2e)>t_p(3e) for every p, which settles, on Z^2, the first two steps of the question whether t_p(ne) decreases in n. The multiplier 1 in both bounds cannot be increased. The proofs reduce the inequalities to finitely many polynomials of degree at most 471 with integer coefficients and verify a coefficientwise inequality in the Bernstein basis. The second inequality uses a signed observable on four collinear sites. We also show that ordering by graph distance fails on Z^2: at p=1/10 the vertex (3,3) is more likely to be connected to the origin than (5,0), and for every p<1/2 such reversals occur at arbitrarily large distances.
+
+`main.tex` and `main.pdf` are the paper. The scripts in `code/` (`audit_tables.py`, `check.py`, `check_contours.py`, `check_face.py`, `check_reflected.py`, `expand_lower.py`, `expand_two_sided.py`, `make_reflected.py`, `make_table.py`, `qseries.py`, `reproduce.py`, `summarize_critical.py`, `test_sweep_mod.py`, `verify_tables_mod.py`, `witness.py`) use only the Python standard library unless stated, and produce the files in `data/`; each remark in the paper that quotes a number names the script behind it.

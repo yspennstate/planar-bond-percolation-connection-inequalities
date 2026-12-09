@@ -1,0 +1,12 @@
+case	degree	positive k	minimizing k	normalized minimum	bound at p=1/2
+axis-2	471	1..465	1	1	0.0333169958
+axis-3	471	1..465	1	1	0.0325142402
+norm-at-least-4	471	1..465	1	1	0.0334734374
+offset-21-9x15	471	1..465	1	1	0.0300459116
+offset-22-9x15	471	1..465	1	1	0.0448298066
+offset-31-9x15	471	1..465	1	1	0.0357895131
+offset-32-9x15	471	1..465	1	1	0.0411655834
+offset-33-9x15	471	1..465	1	1	0.0453989588
+4x6 face, degree 38: independent exact table agrees, minimum = 1
+common multiple of p*(1-p)^6 is at least 1
+alternate-diagonal	471	1..465	251	0.0199398719	0.0105593031

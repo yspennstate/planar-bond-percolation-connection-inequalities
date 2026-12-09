@@ -1,0 +1,14 @@
+# python3 -I code/expand_two_sided.py --test
+brute force agrees 3 3 [(1, 1), (2, 1)]
+brute force agrees 3 4 [(1, 1), (1, 2)]
+brute force agrees 4 3 [(0, 1), (3, 1)]
+brute force agrees 3 4 [(1, 1), (2, 2)]
+brute force agrees 3 4 [(1, 1), (1, 2), (2, 1), (0, 2)]
+brute force agrees 3 4 [(1, 1), (1, 2), (2, 1), (0, 2)]
+brute force agrees 2 6 [(0, 1), (0, 2), (1, 3), (1, 4)]
+brute force agrees 2 6 [(0, 1), (1, 2), (1, 3), (0, 4)]
+saved table face-4x6 agrees for j <= 38 closed edges
+saved table three-9x15 agrees for j <= 11 closed edges
+saved table two-11x17 agrees for j <= 11 closed edges
+saved table near-12x21 agrees for j <= 11 closed edges
+saved table reflect-2-7x23 agrees for j <= 12 closed edges

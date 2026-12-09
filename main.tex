@@ -1,0 +1,402 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lr}{\leftrightarrow}
+\newcommand{\nlr}{\not\leftrightarrow}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title[Nearby connection probabilities in planar percolation]{Strict inequalities between connection probabilities of nearby vertices in planar bond percolation}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $t_p(z)$ be the probability that the origin and $z$ are connected in independent bond percolation with parameter $p$ on the square lattice, and let $e=(1,0)$. We prove that for every $0<p<1$,
+\[
+t_p(e)-t_p(z)>p(1-p)^6\quad\text{for every } z\in\Z^2 \text{ with } |z|_1\ge2,
+\qquad
+t_p(2e)-t_p(3e)>p^2(1-p)^8 .
+\]
+In particular $t_p(e)>t_p(2e)>t_p(3e)$ for every $p$, which settles, on $\Z^2$, the first two steps of the question whether $t_p(ne)$ decreases in $n$. The multiplier $1$ in both bounds cannot be increased. The proofs reduce the inequalities to finitely many polynomials of degree at most $471$ with integer coefficients and verify a coefficientwise inequality in the Bernstein basis. The second inequality uses a signed observable on four collinear sites. We also show that ordering by graph distance fails on $\Z^2$: at $p=1/10$ the vertex $(3,3)$ is more likely to be connected to the origin than $(5,0)$, and for every $p<1/2$ such reversals occur at arbitrarily large distances.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Consider independent bond percolation on the square lattice $\Z^2$ with nearest-neighbour edges, each open with probability $p\in(0,1)$, and write $q=1-p$, $\Pb_p$ for the product measure and
+\[
+ t_p(z)=\Pb_p(0\lr z),\qquad z\in\Z^2,
+\]
+for the two-point connectivity. Let $e=(1,0)$ and let $|z|_1$ be the graph distance from $0$ to $z$. The function $t_p$ is invariant under the eight symmetries of $\Z^2$ fixing the origin, and $t_p(x+y)\ge t_p(x)t_p(y)$ by the Harris--FKG inequality.
+
+Whether $t_p(ne)$ is nonincreasing in $n$ for every $p$ is open. De Lima, Procacci and Sanchis attribute the question to van den Berg and prove strict decrease in $n$ for all $n$ when $p<p'$, and for the truncated connectivity when $p>p''$, with $p',p''$ depending on the dimension and not given explicitly~\cite[Theorem~1]{dLPS15}. Campos and de Lima state the axial question as open on the square lattice~\cite[abstract]{CdL26}. They also define the monotonic property of a transitive graph at parameter $p$, namely $\Pb_p(o\lr x)\ge\Pb_p(o\lr y)$ whenever the graph distances satisfy $\|x\|<\|y\|$, and say that it remains open for $\Z^d$, $d\ge2$~\cite[Section~1 and Section~3]{CdL26}. Their Theorem~1 gives transitive graphs that fail it~\cite[Theorem~1]{CdL26}. K\"onig and Richthammer record the componentwise monotonicity of $t_p$ on $\Z^d$ as a folklore conjecture~\cite[Conjecture~1]{KR25}. They show that it would follow from the bunkbed conjecture through a conjecture on layered graphs~\cite[Proposition~1]{KR25}, and they prove the layered-graph statement for $G\times\Z$ with $G$ finite and all layers $n\ge N(G)$~\cite[Theorem~1]{KR25}. For the cylinders $C_k\times\Z$ with $k\ge3$, the threshold is $n\ge500k^62^k$~\cite[abstract]{KR22}. The bunkbed conjecture is false~\cite{GPZ25}, so that implication can no longer be used to prove Conjecture~1 of~\cite{KR25}. For reflection positive models on the torus, site-monotonicity of two-point functions is available~\cite[Theorem~2.1]{LT21}; Bernoulli percolation is not of this type.
+
+\begin{theorem}\label{thm:near}
+For every $0<p<1$ and every $z\in\Z^2$ with $|z|_1\ge2$,
+\[
+ t_p(e)-t_p(z)>p(1-p)^6 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:axial2}
+For every $0<p<1$,
+\[
+ t_p(2e)-t_p(3e)>p^2(1-p)^8 .
+\]
+\end{theorem}
+
+Together, the two theorems give $t_p(e)>t_p(2e)>t_p(3e)$ for every $p\in(0,1)$. Theorem~\ref{thm:near} also says that the nearest neighbours of the origin are, among the vertices other than the origin, those most likely to be connected to it, with a margin uniform in $z$.
+
+\begin{remark}\label{rem:optimal}
+The multiplier $1$ in both theorems is the largest possible. There are at most $4\cdot3^{k-1}$ self-avoiding walks of length $k$ from the origin. The only one of length $1$ ending at $e$ is the edge itself, and the others ending at $e$ have length at least $3$. A union bound over open self-avoiding paths gives $t_p(e)\le p+\sum_{k\ge3}4\cdot3^{k-1}p^k=p+O(p^3)$. Hence $(t_p(e)-t_p(z))/(p(1-p)^6)\le t_p(e)/(p(1-p)^6)\to1$ as $p\downarrow0$, uniformly in $z$. In the same way, $t_p(2e)\le p^2+\sum_{k\ge4}4\cdot3^{k-1}p^k$, so $\limsup_{p\downarrow0}(t_p(2e)-t_p(3e))/(p^2(1-p)^8)\le1$.
+\end{remark}
+
+The second group of results concerns ordering by graph distance.
+
+\begin{proposition}\label{prop:witness}
+At $p=1/10$,
+\[
+ t_p\big((5,0)\big)<1.7\cdot10^{-5}<1.81\cdot10^{-5}\le t_p\big((3,3)\big).
+\]
+Hence $\Z^2$ does not have the monotonic property of~\cite{CdL26} at $p=1/10$, although $|(5,0)|_1=5<6=|(3,3)|_1$.
+\end{proposition}
+
+\begin{proposition}\label{prop:subcritical}
+For every $0<p<1/2$ there is $k_0(p)$ such that $t_p\big((2k-1)e\big)<t_p\big((k,k)\big)$ for all $k\ge k_0(p)$.
+\end{proposition}
+
+The vertices $(3,3)$ and $(5,0)$ are not comparable in the componentwise order, so Proposition~\ref{prop:witness} does not bear on Conjecture~1 of~\cite{KR25}. Theorems~\ref{thm:near} and~\ref{thm:axial2} are instances of that conjecture with $d=2$ (the first in the strengthened form of a comparison with every $z$ with $|z|_1\ge 2$).
+
+We now compare these results with the literature. Before this paper, the strict inequality $t_p(ne)>t_p((n+1)e)$ on $\Z^2$ was known for all $n$ only when $p<p'$ with $p'$ not explicit~\cite[Theorem~1(i)]{dLPS15}. Near $p=1$ it was known only for the truncated connectivity~\cite[Theorem~1(ii)]{dLPS15}. The layered-graph results of~\cite{KR25,KR22} cover $G\times\Z$ for finite $G$, and $\Z^2=\Z\times\Z$ is not among them. Theorems~\ref{thm:near} and~\ref{thm:axial2} prove the cases $n=1$ and $n=2$ for every $p\in(0,1)$, with explicit polynomial margins whose multiplier is optimal as $p\downarrow0$ and whose exponents of $1-p$ are optimal as $p\uparrow1$ (Remark~\ref{rem:expansion}); the case $n=1$ is proved against every $z$ with $|z|_1\ge2$ and not only $2e$. For every $p$, Richthammer~\cite[Theorem~1]{Ri22} compares expected numbers of vertices of the cluster of $0$ in two symmetric sets; for the four corners of a unit square this gives $2t_p(e)\le1+t_p((1,1))$. We are not aware of earlier strict inequalities of the form $t_p(x)>t_p(y)$ between two distinct nonzero vertices of $\Z^2$ that are proved for every $p$. Propositions~\ref{prop:witness} and~\ref{prop:subcritical} show that $\Z^2$ does not have the monotonic property of~\cite{CdL26} at any $p\in(0,1/2)$; the proof of Proposition~\ref{prop:subcritical} applies without change to $\Z^d$, $d\ge3$, with $(k,k,0,\dots,0)$ and $(2k-1)e_1$, for every $p<p_c(\Z^d)$ (Remark~\ref{rem:zd}). Whether $\Z^2$ has the monotonic property at some $p\ge1/2$ is open (Open problem~4). The proof of Proposition~\ref{prop:witness} is elementary, which suggests that the componentwise order of~\cite{KR25} is the more natural formulation of the question. Proposition~\ref{prop:subcritical} is a direct consequence of the strict convexity theorem of Campanino, Ioffe and Velenik~\cite[Theorem~B]{CIV08}. The axial question for $n\ge3$ remains open (see the section on open problems).
+
+The proofs of Theorems~\ref{thm:near} and~\ref{thm:axial2} are computer-assisted. Section~\ref{sec:boxes} reduces them to finite rectangles. Section~\ref{sec:certificates} states the coefficient criterion and proves Theorem~\ref{thm:near} except for $z=(1,1)$, which is treated in Section~\ref{sec:face} with a planar argument. Section~\ref{sec:four} proves Theorem~\ref{thm:axial2}. Section~\ref{sec:distance} proves the two propositions, and Section~\ref{sec:computation} describes the computations and their checks. Every number used in a proof is an exact integer or rational number produced by a script in the directory \code{code/} from a table in \code{data/}, and each such number is tied to its script in a remark.
+
+\section{Reduction to finite rectangles}\label{sec:boxes}
+
+A box is a set $B=\{a,\dots,a+w-1\}\times\{b,\dots,b+h-1\}$ with all $|E(B)|=w(h-1)+h(w-1)$ nearest-neighbour edges between its vertices. Its perimeter $\partial B$ is the set of vertices with a neighbour in $\Z^2\setminus B$, and the other vertices are interior. For $u,v\in B$ write $u\lr_B v$ if $u$ and $v$ are joined by open edges of $E(B)$, and $u\lr_B\partial B$ if $u\lr_B x$ for some $x\in\partial B$. Define the free and wired connection probabilities
+\[
+ P^{\mathrm f}_B(u,v)=\Pb_p(u\lr_B v),\qquad
+ P^{\mathrm w}_B(u,v)=\Pb_p\big(u\lr_B v\ \text{or}\ (u\lr_B\partial B\ \text{and}\ v\lr_B\partial B)\big).
+\]
+The second is the connection probability in $B$ with the perimeter identified to one vertex.
+
+\begin{lemma}\label{lem:sandwich}
+For $u,v\in B$, $P^{\mathrm f}_B(u,v)\le\Pb_p(u\lr v)\le P^{\mathrm w}_B(u,v)$.
+\end{lemma}
+
+\begin{proof}
+The first inequality holds because $u\lr_B v$ implies $u\lr v$. For the second, suppose $u\lr v$ but not $u\lr_B v$, and take an open self-avoiding path from $u$ to $v$. It uses an edge outside $E(B)$. Every edge at an interior vertex of $B$ lies in $E(B)$, so the first edge of the path outside $E(B)$ starts at a perimeter vertex, and the part of the path before it lies in $E(B)$; thus $u\lr_B\partial B$. Reading the path from $v$ gives $v\lr_B\partial B$.
+\end{proof}
+
+Both $P^{\mathrm f}_B(u,v)$ and $P^{\mathrm w}_B(u,v)$ are of the form
+\begin{equation}\label{eq:bernstein}
+ \sum_{k=0}^{E}a_k\,p^kq^{E-k},\qquad E=|E(B)|,
+\end{equation}
+where $a_k$ is the number of $k$-element sets $F\subseteq E(B)$ for which the event holds when exactly the edges of $F$ are open.
+
+\begin{lemma}\label{lem:far}
+Let $B_0=\{-5,\dots,2\}\times\{-7,\dots,7\}$ and $A(p)=\Pb_p(0\lr_{B_0}\partial B_0)$. If $z\in\Z^2$ satisfies $\|z\|_\infty\ge4$, then $t_p(z)\le A(p)^2$. Moreover $A(p)=P^{\mathrm w}_{B'}((2,7),(0,7))$ for the box $B'=\{0,\dots,7\}\times\{0,\dots,14\}$.
+\end{lemma}
+
+\begin{proof}
+By symmetry we may assume $z_1\ge4$. Let $B_z=\{z_1-2,\dots,z_1+5\}\times\{z_2-7,\dots,z_2+7\}$, the reflection of $B_0$ in the vertical line $x=z_1/2$, shifted vertically by $z_2$, so that $z$ lies in $B_z$ as $0$ lies in $B_0$. Let $H_0$ be the event that some open path from $0$ reaches $\partial B_0$ through interior vertices of $B_0$, and define $H_z$ in the same way for $z$ and $B_z$. Since $z\notin B_0$, an open self-avoiding path from $0$ to $z$ reaches $\partial B_0$; up to its first perimeter vertex it uses only edges of $B_0$ with an interior endpoint, so $H_0$ occurs. In the same way $H_z$ occurs, so $\{0\lr z\}\subseteq H_0\cap H_z$. The event $H_0$ depends only on edges with an interior endpoint in $B_0$; both endpoints of such an edge have first coordinate at most $2$. The event $H_z$ depends only on edges with an interior endpoint in $B_z$, whose endpoints have first coordinate at least $z_1-2\ge2$. An edge used by both would have both endpoints on the line $x=2$, and such an edge has no interior endpoint in either box. So $H_0$ and $H_z$ are independent, and $t_p(z)\le\Pb_p(H_0)\Pb_p(H_z)=A(p)^2$. The condition $z_1\ge4$ is needed: for $z_1=3$ the horizontal edges between the lines $x=1$ and $x=2$ would be used by both events. Finally, $0\lr_{B_0}\partial B_0$ is the event $H_0$, and under the reflection $x\mapsto2-x$ followed by the shift $y\mapsto y+7$ it becomes the event that $(2,7)$ is joined in $B'$ to $\partial B'$. Since $(0,7)\in\partial B'$, this is the wired connection event of $(2,7)$ and $(0,7)$.
+\end{proof}
+
+Up to the symmetries of $\Z^2$, every $z$ with $|z|_1\ge2$ and $\|z\|_\infty\le3$ is one of
+\[
+ (1,1),\ (2,0),\ (2,1),\ (2,2),\ (3,0),\ (3,1),\ (3,2),\ (3,3).
+\]
+Table~\ref{tab:boxes} lists the boxes used for the lower bound on $t_p(e)$, for the seven displacements other than $(1,1)$, and for $A(p)$. For each of the seven displacement boxes, $v-u$ is the displacement in question, so by translation invariance and Lemma~\ref{lem:sandwich}, $t_p(v-u)\le P^{\mathrm w}_B(u,v)$; similarly $t_p(e)\ge P^{\mathrm f}_{B^*}((5,10),(6,10))$ for the free $12\times21$ box $B^*=\{0,\dots,11\}\times\{0,\dots,20\}$ with $|E(B^*)|=471$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccc}
+\hline
+file in \code{data/} & box $w\times h$ & boundary & $u$ & $v$ & $|E(B)|$\\
+\hline
+\code{near-12x21} & $12\times21$ & free & $(5,10)$ & $(6,10)$ & 471\\
+\code{two-11x17} & $11\times17$ & wired & $(4,8)$ & $(6,8)$ & 346\\
+\code{three-9x15} & $9\times15$ & wired & $(2,7)$ & $(5,7)$ & 246\\
+\code{offset-21-9x15} & $9\times15$ & wired & $(3,6)$ & $(5,7)$ & 246\\
+\code{offset-22-9x15} & $9\times15$ & wired & $(3,6)$ & $(5,8)$ & 246\\
+\code{offset-31-9x15} & $9\times15$ & wired & $(2,6)$ & $(5,7)$ & 246\\
+\code{offset-32-9x15} & $9\times15$ & wired & $(2,6)$ & $(5,8)$ & 246\\
+\code{offset-33-9x15} & $9\times15$ & wired & $(2,5)$ & $(5,8)$ & 246\\
+\code{arm-8x15} & $8\times15$ & wired & $(2,7)$ & $(0,7)$ & 217\\
+\hline
+\end{tabular}
+\medskip
+\caption{Boxes $\{0,\dots,w-1\}\times\{0,\dots,h-1\}$ and terminals. The file \code{data/NAME.tsv} lists $k$ and $a_k$ in~\eqref{eq:bernstein}. The manifest is \code{data/boxes.tsv}.}\label{tab:boxes}
+\end{table}
+
+\section{The coefficient criterion and the proof of \texorpdfstring{Theorem~\ref{thm:near}}{Theorem 1.1} for \texorpdfstring{$z\ne(1,1)$}{z not (1,1)}}\label{sec:certificates}
+
+A polynomial of the form~\eqref{eq:bernstein} of degree $E$ can be rewritten at any degree $D\ge E$ by multiplying by $(p+q)^{D-E}=1$; its coefficients become the convolution of $(a_k)$ with $\big(\binom{D-E}{j}\big)_{j}$. In terms of the odds $s=p/q$ this is multiplication of $\sum_ka_ks^k$ by $(1+s)^{D-E}$. Products of two such polynomials have the convolution of the coefficient sequences as coefficients.
+
+\begin{lemma}\label{lem:criterion}
+Let $f(p)=\sum_{k=0}^Dc_kp^kq^{D-k}$ with real $c_k$, let $\alpha,\gamma\ge0$ be integers with $\alpha+\gamma\le D$, and let $b>0$. Suppose $c_k=0$ for $k<\alpha$ and for $k>D-\gamma$, and $c_k\ge b\binom{D-\alpha-\gamma}{k-\alpha}$ for $\alpha\le k\le D-\gamma$, with strict inequality for at least one $k$. Then $f(p)>b\,p^\alpha q^\gamma$ for every $0<p<1$.
+\end{lemma}
+
+\begin{proof}
+By the binomial theorem, $p^\alpha q^\gamma=p^\alpha q^\gamma(p+q)^{D-\alpha-\gamma}=\sum_{k=\alpha}^{D-\gamma}\binom{D-\alpha-\gamma}{k-\alpha}p^kq^{D-k}$. So $f(p)-bp^\alpha q^\gamma$ is a sum of nonnegative multiples of $p^kq^{D-k}$, at least one with a positive multiple, and $p^kq^{D-k}>0$ for $0<p<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:near} for $z\ne(1,1)$]
+Let $(a_k)$ be the coefficients of $P^{\mathrm f}_{B^*}((5,10),(6,10))$, of degree $471$. For each of the seven displacements $(2,0),\dots,(3,3)$ let $(b_k)$ be the coefficients of the corresponding wired box in Table~\ref{tab:boxes}, raised to degree $471$. For $\|z\|_\infty\ge4$ let $(b_k)$ be the coefficients of $A(p)^2$: the self-convolution of the coefficients of \code{arm-8x15}, of degree $434$, raised to degree $471$. By Lemmas~\ref{lem:sandwich} and~\ref{lem:far}, in each of these eight cases
+\[
+ t_p(e)-t_p(z)\ge\sum_{k=0}^{471}d_kp^kq^{471-k},\qquad d_k=a_k-b_k .
+\]
+For each of the eight sequences $(d_k)$, exact integer arithmetic shows that $d_k=0$ for $k=0$ and for $466\le k\le471$, and that $d_k\ge\binom{464}{k-1}$ for $1\le k\le465$. Equality holds at $k=1$, where $d_1=1$, and the inequality is strict for some $k$. Lemma~\ref{lem:criterion} with $\alpha=1$, $\gamma=6$, $b=1$ gives $t_p(e)-t_p(z)>pq^6$.
+\end{proof}
+
+\begin{remark}[Computation]\label{rem:check}
+The eight comparisons are carried out by \code{code/check.py} (run as \code{python3 -I code/check.py}), which reads \code{data/boxes.tsv} and the tables, checks $0\le a_k\le\binom{E}{k}$, raises degrees, convolves, and verifies the support, the bound $d_k\ge\binom{464}{k-1}$, the equality at $k=1$ and the existence of a strict coefficient, in integers and exact fractions. It prints, for each case, the value of the lower bound at $p=1/2$: $0.03332$, $0.03251$, $0.03347$ for $2e$, $3e$ and $\|z\|_\infty\ge4$, and $0.03005$, $0.04483$, $0.03579$, $0.04117$, $0.04540$ for the offsets $(2,1)$, $(2,2)$, $(3,1)$, $(3,2)$, $(3,3)$ (file \code{data/box-checks.txt}). Running the script reproduces these lines of the file exactly.
+\end{remark}
+
+\begin{remark}[Smaller boxes and an alternative for the diagonal]\label{rem:smaller}
+With the free $10\times17$ box (\code{near-10x17}, $313$ edges, terminals $(4,8),(5,8)$) as lower bound, the comparisons with $2e$, $3e$ and $\|z\|_\infty\ge4$ have degrees $346$, $313$ and $434$ and give $t_p(e)-t_p(z)>b\,pq^6$ with $b=0.46703$, $0.48959$, $0.33147$ respectively (\code{python3 -I code/check.py --axis-only}). For $z=(1,1)$ the plain free--wired comparison with the wired $11\times21$ box \code{diag-11x21} (terminals $(4,10),(5,9)$) satisfies the hypotheses of Lemma~\ref{lem:criterion} with $\alpha=1$, $\gamma=6$ and $b=0.0199398$ (\code{python3 -I code/check.py --rectangular-diagonal}). This is weaker than the bound of Section~\ref{sec:face} but uses no planarity.
+\end{remark}
+
+\section{The diagonal neighbour}\label{sec:face}
+
+Let $c_1=(1,2)$, $c_2=(2,2)$, $c_3=(2,3)$, $c_4=(1,3)$ be the corners, in cyclic order, of a unit face inside the box $B_4=\{0,\dots,3\}\times\{0,\dots,5\}$, which has $38$ edges. All four corners are interior vertices of $B_4$. Put
+\[
+ V_\square=\mathbf 1[c_1\lr c_2]+\mathbf 1[c_3\lr c_4]-\mathbf 1[c_1\lr c_3]-\mathbf 1[c_2\lr c_4],
+\]
+with connections in the whole lattice. By translation and reflection invariance, $\mathbb E_pV_\square=2t_p(e)-2t_p((1,1))$. Signed combinations of connection events at the corners of a unit square also appear in~\cite{Ri22}, where a symmetrisation argument gives $2t_p(e)\le1+t_p((1,1))$; here the sign of $\mathbb E_pV_\square$ is obtained from planarity and a finite computation.
+
+\begin{lemma}\label{lem:planar}
+In every configuration, if $c_1\lr c_3$ and $c_2\lr c_4$, then $c_1\lr c_2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c_1\lr c_3$, $c_2\lr c_4$ and $c_1\nlr c_2$. Then the cluster of $c_1$ contains neither $c_2$ nor $c_4$. Let $\gamma$ be an open self-avoiding path from $c_1$ to $c_3$, viewed as a polygonal arc in $\mathbb R^2$; it avoids $c_2$ and $c_4$. Lattice edges do not meet the open unit square $Q$ with corners $c_1,c_2,c_3,c_4$. So $\gamma$ meets the diagonal segment $[c_1,c_3]$ only at $c_1$ and $c_3$, and $J=\gamma\cup[c_1,c_3]$ is a Jordan curve. Let $m$ be the centre of $Q$. A small disc $U$ around $m$ meets $J$ only in a diameter, contained in $[c_1,c_3]$, and $U$ minus this diameter consists of two open half-discs. They lie in different components of $\mathbb R^2\setminus J$. Otherwise one component would not meet $U$, while by the Jordan curve theorem $m$ lies on the boundary of both components. The segments from $c_2$ to $m$ and from $m$ to $c_4$, without the point $m$, lie in $Q\cup\{c_2,c_4\}$ minus $[c_1,c_3]$. So they do not meet $J$, and they end in different half-discs. Hence $c_2$ and $c_4$ lie in different components of $\mathbb R^2\setminus J$. An open path from $c_2$ to $c_4$ is a curve in the union of the lattice edges, so it must meet $J$, and it does not meet the open diagonal; it therefore meets $\gamma$. Two lattice edges that intersect share a vertex, so the path from $c_2$ to $c_4$ and $\gamma$ have a common vertex, and $c_1\lr c_2$, a contradiction.
+\end{proof}
+
+Fix the configuration $\omega_{B_4}$ of the edges of $B_4$. It determines the partition $\pi$ of $\{c_1,c_2,c_3,c_4\}$ by $\lr_{B_4}$ and the set of blocks of $\pi$ that are joined in $B_4$ to $\partial B_4$. As in the proof of Lemma~\ref{lem:sandwich}, two corners in different blocks of $\pi$ can be connected in the lattice only if both blocks reach $\partial B_4$. Hence, for every configuration outside $B_4$, the lattice partition $\Pi$ of the corners lies in the set $\mathcal Z(\omega_{B_4})$ of partitions $\zeta$ such that
+(i) $\pi$ refines $\zeta$;
+(ii) two corners in different blocks of $\pi$ but the same block of $\zeta$ lie in blocks of $\pi$ that reach $\partial B_4$;
+(iii) $\zeta$ is not the crossing partition $\{\{c_1,c_3\},\{c_2,c_4\}\}$ (Lemma~\ref{lem:planar}).
+Writing $V_\square(\zeta)$ for the value of $V_\square$ when the connection classes of the corners are the blocks of $\zeta$, we get $V_\square\ge s(\omega_{B_4})=\min_{\zeta\in\mathcal Z(\omega_{B_4})}V_\square(\zeta)$. Therefore
+\[
+ 2\big(t_p(e)-t_p((1,1))\big)=\mathbb E_pV_\square\ge\mathbb E_p\,s(\omega_{B_4})=\sum_{k=0}^{38}r_kp^kq^{38-k},\qquad r_k=\sum_{|F|=k}s(F),
+\]
+the sum running over $F\subseteq E(B_4)$ with $s(F)$ the value of $s$ when exactly $F$ is open.
+
+\begin{proof}[Proof of Theorem~\ref{thm:near} for $z=(1,1)$]
+The integers $r_k$ are stored in \code{data/face-4x6.tsv}. They satisfy $r_0=0$, $r_k=0$ for $33\le k\le38$ and $r_k\ge2\binom{31}{k-1}$ for $1\le k\le32$, with equality at $k=1$ ($r_1=2$) and strict inequality for other $k$. Lemma~\ref{lem:criterion} with $\alpha=1$, $\gamma=6$, $b=2$ gives $2(t_p(e)-t_p((1,1)))>2pq^6$.
+\end{proof}
+
+\begin{remark}[Computation]\label{rem:face}
+The table and the inequalities are checked by \code{code/check\_face.py}. It recomputes $(r_k)$ exactly by an edge-by-edge sweep of $B_4$ that keeps the partition of the active vertices and the perimeter flags, compares with \code{data/face-4x6.tsv}, and computes $\min_k r_k/(2\binom{31}{k-1})=1$. It does the same for the $4\times4$ box, where the minimum is $13947/38896$, so a box of that size would give only $t_p(e)-t_p((1,1))>\frac{13947}{38896}pq^6$. The table also agrees, at three random points modulo $2^{61}-1$, with the separate program of Remark~\ref{rem:independent}; \code{code/check.py} calls the routine of \code{code/check\_face.py}.
+\end{remark}
+
+\section{Four collinear sites}\label{sec:four}
+
+Let $B_5=\{0,\dots,6\}\times\{0,\dots,22\}$, which has $292$ edges, and consider the interior sites
+\[
+ a=(3,8),\quad b=(3,10),\quad c=(3,11),\quad d=(3,13)
+\]
+on a vertical line. Then $b-a=d-c=2e_2$ and $c-a=d-b=3e_2$ with $e_2=(0,1)$. Let
+\[
+ V_4=\mathbf 1[a\lr b]+\mathbf 1[d\lr c]-\mathbf 1[a\lr c]-\mathbf 1[d\lr b],
+\]
+with lattice connections. By invariance under rotations and translations, $\mathbb E_pV_4=2t_p(2e)-2t_p(3e)$. Exactly as in Section~\ref{sec:face}, the lattice partition of $\{a,b,c,d\}$ lies in the set of partitions $\zeta$ satisfying (i) and (ii) with respect to the box partition and the perimeter blocks of $B_5$; no planarity condition is used. Writing $V_4(\zeta)$ for the value of $V_4$ when the connection classes of the sites are the blocks of $\zeta$, and $s$ for the minimum of $V_4(\zeta)$ over this set,
+\[
+ 2\big(t_p(2e)-t_p(3e)\big)\ge\sum_{k=0}^{292}r_kp^kq^{292-k},\qquad r_k=\sum_{F\subseteq E(B_5),\,|F|=k}s(F).
+\]
+If $a\lr_{B_5}d$ or $b\lr_{B_5}c$, then every admissible $\zeta$ gives $V_4(\zeta)=0$, so these configurations contribute $0$ to $r_k$. The integers $r_k$ are stored in \code{data/reflect-2-7x23.tsv}; they are nonnegative, and $r_k\ne0$ exactly for $2\le k\le284$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:axial2}]
+At degree $292$ the hypotheses of Lemma~\ref{lem:criterion} with $\alpha=2$, $\gamma=8$ hold with $b=2\cdot0.87102$ but not with $b=2$. Raise the degree to $400$ and let $(L_k)$ be the new coefficients. Exact computation shows $L_k=0$ for $k\le1$ and $393\le k\le400$, $L_k\ge2\binom{390}{k-2}$ for $2\le k\le392$, with equality at $k=2$ ($L_2=r_2=2$) and strict inequality for some $k$. Lemma~\ref{lem:criterion} with $\alpha=2$, $\gamma=8$, $b=2$ gives $2(t_p(2e)-t_p(3e))>2p^2q^8$.
+\end{proof}
+
+\begin{remark}[Computation]\label{rem:four}
+\code{code/check\_reflected.py} reads \code{data/reflect-2-7x23.tsv}, checks $|r_k|\le2\binom{292}{k}$ and the vanishing of the first $2$ and last $8$ coefficients, and prints the normalised minimum $0.8710296796$ at degree $292$ and $1$ at degree $400$. With the option \code{--small} and the compiled program \code{code/reflected.cpp} it also compares the program with exhaustive enumeration on three small boxes. The table was produced by \code{code/reflected.cpp} through \code{code/make\_reflected.py}; it is also checked by the separate program of Remark~\ref{rem:independent}.
+\end{remark}
+
+\begin{remark}[Behaviour near $p=1$]\label{rem:expansion}
+As $q\to0$, the polynomial lower bounds used above for $t_p(e)-t_p(2e)$, $t_p(e)-t_p(3e)$ and $t_p(2e)-t_p(3e)$ are
+\[
+ 2q^6-q^7+O(q^8),\qquad 2q^6-q^7+O(q^8),\qquad 2q^8-2q^9+O(q^{10}),
+\]
+respectively (computed by \code{code/expand\_lower.py}). Running the sandwich in the opposite direction gives upper bounds: $t_p(e)-t_p(2e)\le P^{\mathrm w}_{B^*}((5,10),(6,10))-P^{\mathrm f}_{B}((4,8),(6,8))$ with $B$ the $11\times17$ box of Table~\ref{tab:boxes}, by Lemma~\ref{lem:sandwich}, and $\mathbb E_pV_4\le\mathbb E_p\max_{\zeta}V_4(\zeta)$ (maximum over the same admissible set) for the four sites $(6,8),(6,10),(6,11),(6,13)$ in the $13\times23$ box $\{0,\dots,12\}\times\{0,\dots,22\}$, because the lattice partition of the four sites is one of the admissible $\zeta$. Their expansions agree with lower bounds computed in the same boxes through order $q^{10}$. (The box must be wide enough: in the maximum version a closed horizontal cut across a box of width $w$ already contributes at order $q^{w}$.) Hence $t_p(e)-t_p(2e)=2q^6-q^7+O(q^8)$ and $t_p(2e)-t_p(3e)=2q^8-2q^9+O(q^{10})$, and the exponents $6$ and $8$ in Theorems~\ref{thm:near} and~\ref{thm:axial2} cannot be lowered. More precisely, the exact expansions modulo $q^{K+1}$ computed by \code{code/expand\_two\_sided.py} (file \code{data/expand-two-sided.txt}) give
+\begin{align*}
+ t_p(e)-t_p(2e)&=2q^6-q^7+13q^8-16q^9+62q^{10}+O(q^{11}),\\
+ t_p(2e)-t_p(3e)&=2q^8-2q^9+24q^{10}-31q^{11}+150q^{12}+O(q^{13}),
+\end{align*}
+the lower and upper bounds differing first at the orders shown. The script counts edge sets by their number of closed edges with a transfer matrix truncated at $K$ closed edges; it agrees with exhaustive enumeration on small boxes and, in the coefficients it computes, with the saved tables \code{near-12x21}, \code{two-11x17}, \code{three-9x15}, \code{face-4x6} and \code{reflect-2-7x23} (option \code{--test}).
+\end{remark}
+
+\section{Ordering by graph distance}\label{sec:distance}
+
+\begin{proof}[Proof of Proposition~\ref{prop:witness}]
+Let $p=1/10$. Every open path contains an open self-avoiding path, so $t_p((5,0))$ is at most the sum of $p^{|\gamma|}$ over self-avoiding walks $\gamma$ from $0$ to $(5,0)$. Their lengths are odd and at least $5$. For lengths $k=5,7,9,11$ we bound the number of self-avoiding walks by the number of all nearest-neighbour walks of length $k$ from $0$ to $(5,0)$, which is $\binom{k}{(k+5)/2}^2$, that is $1$, $49$, $1296$, $27225$. For $k\ge13$ we use the bound $4\cdot3^{k-1}$ on all self-avoiding walks of length $k$. Hence
+\[
+ t_p((5,0))\le p^5+49p^7+1296p^9+27225p^{11}+\tfrac43\frac{(3p)^{13}}{1-9p^2}=\frac{151986839}{9100000000000}<1.7\cdot10^{-5}.
+\]
+For the lower bound let $\gamma_1,\dots,\gamma_{20}$ be the $\binom63=20$ monotone lattice paths from $0$ to $(3,3)$, and $A_i$ the event that $\gamma_i$ is open. Two distinct monotone paths separate at some vertex $v$ and next meet at a vertex $w$. Between $v$ and $w$ they are monotone paths of the same length $|w-v|_1$ with no common edge, and this length is at least $2$ because they leave $v$ along different edges. So $|\gamma_i\cup\gamma_j|\ge6+2=8$ for $i\ne j$. By the Bonferroni inequality,
+\[
+ t_p((3,3))\ge\sum_i\Pb_p(A_i)-\sum_{i<j}\Pb_p(A_i\cap A_j)\ge20p^6-190p^8=1.81\cdot10^{-5}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[Computation]\label{rem:witness}
+\code{code/witness.py} checks the walk counts by dynamic programming and against the binomial formula, verifies by enumeration that two distinct monotone paths from $0$ to $(3,3)$ have at least $8$ edges in their union, and evaluates both bounds in exact rational arithmetic.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:subcritical}]
+Let $p<1/2$. By Kesten's theorem $p_c(\Z^2)=1/2$~\cite{Kes80}, so $p$ is subcritical. For Bernoulli percolation, the hypothesis $\beta<\hat\beta_c$ of~\cite{CIV08} holds throughout the subcritical phase~\cite[Section~1.1.3]{CIV08}. The inverse correlation length $\xi(x)=-\lim_{k\to\infty}k^{-1}\log t_p([kx])$ exists and is a norm on $\mathbb R^2$, by exponential decay in the subcritical phase~\cite[Section~1.1.1]{CIV08}, and the boundary of its unit ball $U_\xi=\{x:\xi(x)\le1\}$ is strictly convex~\cite[Theorem~B]{CIV08}. Put $\xi_1=\xi(e)=\xi(e_2)>0$. By the triangle inequality $\xi((1,1))\le2\xi_1$. Equality would put $e/\xi_1$, $e_2/\xi_1$ and their midpoint on $\partial U_\xi$. The convex function $\lambda\mapsto\xi\big((\lambda e+(1-\lambda)e_2)/\xi_1\big)$ equals $1$ at $\lambda=0,\frac12,1$, hence it equals $1$ on $[0,1]$, and $\partial U_\xi$ would contain a segment. So $\xi((1,1))<2\xi_1$. Since $t_p(x+y)\ge t_p(x)t_p(y)$, the sequence $-\log t_p(me)$ is subadditive and $-\log t_p(me)\ge m\xi_1$ for every $m$ (Fekete's lemma). By the definition of $\xi$, $t_p((k,k))=\exp(-k\xi((1,1))+o(k))$. Hence
+\[
+ \log\frac{t_p((k,k))}{t_p((2k-1)e)}\ge(2k-1)\xi_1-k\,\xi((1,1))+o(k)=k\big(2\xi_1-\xi((1,1))\big)-\xi_1+o(k),
+\]
+which is positive for large $k$.
+\end{proof}
+
+The same argument gives $t_p((k,k))>t_p(me)$ for all $m\ge\lambda k$ and all large $k$, for any $\lambda>\xi((1,1))/\xi_1$. Since $\xi((1,1))/\xi_1<2$, one may take $\lambda<2$, and then the range $\lambda k\le m<2k=|(k,k)|_1$ is nonempty for large $k$.
+
+\begin{remark}[Higher dimensions]\label{rem:zd}
+The proof of Proposition~\ref{prop:subcritical} applies without change to $\Z^d$, $d\ge3$, for every $p<p_c(\Z^d)$, with $(k,k)$ replaced by $(k,k,0,\dots,0)$ and $(2k-1)e$ by $(2k-1)e_1$. Indeed, the results of~\cite{CIV08} are stated on $\Z^d$; for Bernoulli percolation the hypothesis $\beta<\hat\beta_c$ holds throughout the subcritical phase in every dimension~\cite[Section~1.1.3]{CIV08}; $\xi$ is then a norm on $\mathbb R^d$~\cite[Section~1.1.1]{CIV08} and $\partial U_\xi$ is strictly convex~\cite[Theorem~B]{CIV08}. The convexity argument above, applied to $\lambda\mapsto\xi\big((\lambda e_1+(1-\lambda)e_2)/\xi_1\big)$, gives $\xi((1,1,0,\dots,0))<2\xi_1$, and the Harris--FKG inequality and Fekete's lemma do not depend on the dimension. Hence $\Z^d$ does not have the monotonic property of~\cite{CdL26} at any $p<p_c(\Z^d)$.
+\end{remark}
+
+\section{The computations}\label{sec:computation}
+
+The tables in \code{data/} were computed exactly with two transfer-matrix programs. The first, \code{code/frontier.cpp}, sweeps the vertices of the box in row order. For each partition of the current boundary of the processed subgraph into components, with markers for the two terminals and, in the wired case, for the perimeter, it keeps the generating polynomial of the edge sets producing it; each edge contributes $1$ if closed and $s$ if open, and success is recorded as soon as the terminals are joined. The second, \code{code/components.cpp}, uses the identity that identifying two vertices lowers the number of components by one exactly when they are disconnected. At a cut where both terminals are on the boundary, it duplicates every weighted partition into a copy with the terminals identified and a copy without, carrying opposite signs, and counts components. The signed sum is the generating polynomial of the disconnecting edge sets, and its complement in $(1+s)^E$ is the connection polynomial. Integer polynomials are evaluated at $s=2^{E+1}$ and unpacked, which is valid since $0\le a_k\le\binom Ek<2^{E+1}$. For the largest box the packed integer is reconstructed from residues modulo several numbers $2^L-\delta$ by the Chinese remainder theorem (\code{code/make\_table.py}). The program checks that the moduli are consistent and that their least common multiple exceeds $2^{(E+1)^2}$. The signed tables of Sections~\ref{sec:face} and~\ref{sec:four} come from \code{code/reflected.cpp}. \code{code/reproduce.py} regenerates any table from these programs and compares each coefficient with the saved file. These programs need the GMP library; the checks of the saved tables described next do not. Every table is compared with the separate program of Remark~\ref{rem:independent}, and the two face tables are also recomputed exactly by \code{code/check\_face.py}; the status of each program is recorded in \code{code/README.md}.
+
+\begin{remark}[Separate check of the tables]\label{rem:independent}
+Every table is checked with a program written separately from the three above, \code{code/sweep\_mod.cpp}. For a box, up to four marked vertices and one of the four scores used in this paper (free connection, wired connection, and the minimum of $V_\square$ or $V_4$ over admissible partitions, with condition (iii) for $V_\square$), it computes $\sum_F\mathrm{score}(F)\,s^{|F|}$ modulo $P=2^{61}-1$ at a given $s$, by a row-by-row sweep with perimeter flags. \code{code/test\_sweep\_mod.py} compares it with brute-force enumeration over all edge subsets in twelve small boxes covering all four scores (two random points each). \code{code/verify\_tables\_mod.py} evaluates every table of \code{data/} at random points modulo $P$ and compares. All fourteen tables agreed: at three points for the seven tables of size at most $9\times15$ and for the two face tables, at two points for \code{reflect-2-7x23}, and at one point for \code{near-10x17}, \code{two-11x17}, \code{diag-11x21} and \code{near-12x21}. The log is \code{data/verify-tables-mod.log}. If a table differed from the true polynomial modulo $P$, a uniformly random point would detect it except with probability at most $471/(P-2)<2^{-51}$. A discrepancy that is a multiple of $P$ in every differing coefficient would not be detected by this check. Against that case we rely on the exact integer programs above.
+\end{remark}
+
+\begin{remark}[Monte Carlo evidence at $p=1/2$]\label{rem:mc}
+The program \code{code/critical.cpp} samples the four-site observable of Section~\ref{sec:four} with spacing $n$ for $3\le n\le20$ in a $160\times160$ box, at eight placements per sample. It uses a coupling of all $p$: each edge receives a uniform rank in $\{1,\dots,4096\}$. For $p$ in a bin $[k/4096,(k+1)/4096]$ the lattice partition is sandwiched between the free partition at $k/4096$ and the wired partition at $(k+1)/4096$, which gives a lower and an upper bound for $t_p(ne)-t_p((n+1)e)$ valid on the whole bin. \code{code/summarize\_critical.py} turns the totals over $2^{20}$ samples in \code{data/critical-totals.tsv} into one-sided empirical Bernstein bounds~\cite[Theorem~4]{MP09}, with a union bound giving simultaneous level $0.999$ over all bins and $n$; the output is \code{data/critical-bands.tsv}, and running the script on the totals reproduces it. At $p=1/2$ the lower bounds are positive for $3\le n\le15$, ranging from $0.0328$ at $n=3$ to $3\cdot10^{-6}$ at $n=15$, and for $3\le n\le9$ they are positive on all bins in $[0.44921875,0.55078125]$. These are statistical statements based on a pseudo-random generator and are not used in any proof.
+\end{remark}
+
+\section*{Open problems}
+
+We list questions that the results above leave open, and for each we indicate where the arguments of this paper stop.
+
+\begin{enumerate}
+\item Is $t_p(ne)>t_p((n+1)e)$ for every $n\ge3$ and every $p\in(0,1)$~\cite{dLPS15,CdL26}? The proof of Theorem~\ref{thm:axial2} works for one $n$ at a time: for $n=3$ the same observable with sites at spacings $3,1,3$ needs a new box and a new table, and we have not determined whether a box within reach of the transfer-matrix programs satisfies the coefficient criterion. No finite number of such computations covers all $n$. Near $p=1/2$ the loss caused by the exterior merges in condition (ii) is controlled by the probability that the clusters of the sites reach the perimeter, which decays only polynomially in the side of the box, while the number of boundary partitions in the sweep grows exponentially in its width; so we expect the method to stop at small $n$. Remark~\ref{rem:mc} gives statistical evidence for $3\le n\le15$ at $p=1/2$.
+
+\item Is there an explicit $p'>0$ such that $t_p(ne)>t_p((n+1)e)$ for all $n\ge1$ and all $p<p'$? The theorem of~\cite[Theorem~1(i)]{dLPS15} combines Ornstein--Zernike asymptotics for large $n$, whose error term is not explicit, with polymer-expansion bounds for small $n$. Theorems~\ref{thm:near} and~\ref{thm:axial2} remove the restriction on $p$ for $n\le2$ only, and the remaining step is to make the large-$n$ regime quantitative.
+
+\item Is there $p''<1$ such that the full connectivity satisfies $t_p(ne)>t_p((n+1)e)$ for all $n$ and $p>p''$? The result~\cite[Theorem~1(ii)]{dLPS15} concerns the truncated connectivity $\tau^f_p$. Since $t_p(x)=\tau^f_p(x)+\Pb_p(0\lr\infty,\,x\lr\infty)$ on $\Z^2$, one must also control how the second term depends on $x$, and this is where the argument stops. Is $t_p(ne)-t_p((n+1)e)=2q^{2n+4}-nq^{2n+5}+O_n(q^{2n+6})$ as $q\to0$ for every fixed $n$? For each fixed $n$, the two-sided free/wired sandwich in sufficiently large boxes determines the expansion to any fixed order, because box effects enter only at an order that grows with the distance from the terminals to the perimeter and with the width of the box. Indeed, the free and wired events differ only when two sites lie in different clusters of the box that both reach the perimeter; then a closed dual path with both ends on the outer face separates them, and it crosses the segment joining the two sites, so its length is at least the distance from that segment to the perimeter. It confirms the formula for $n\le3$: by \code{code/expand\_two\_sided.py}, $t_p(3e)-t_p(4e)=2q^{10}-3q^{11}+39q^{12}+O(q^{13})$, from free and wired $15\times15$ boxes with the sites $(5,7)$, $(8,7)$, $(9,7)$, and the cases $n=1,2$ are in Remark~\ref{rem:expansion}. What is missing is an argument uniform in $n$, such as a contour expansion of the full connectivity near $p=1$.
+
+\item For $p\in[1/2,1)$, are there vertices $x,y$ with $|x|_1<|y|_1$ and $t_p(x)<t_p(y)$, and such pairs at arbitrarily large distance? Proposition~\ref{prop:witness} uses path counting that is effective only for small $p$, and Proposition~\ref{prop:subcritical} uses exponential decay with a strictly convex rate. At $p=1/2$, $t_p$ decays polynomially, and one would need the ratio $t_p((k,k))/t_p((2k-1)e)$ (or $t_p(x)/t_p(y)$ for $|x|_2<|y|_2$) to be bounded below by a constant larger than $1$. The rotational invariance results of~\cite{DKKMO} (Theorem~1.2, and Corollary~1.5 for connection events in bounded domains with free boundary conditions, with relative error) compare configurations at the same Euclidean scale; they do not compare $t_p(x)$ with $t_p(y)$ for $|x|_2<|y|_2$, which is what is needed here, since $|(k,k)|_2=\sqrt2\,k<2k-1$. For $p>1/2$, $t_p(x)\to\theta(p)^2$, and one needs the asymptotics of $t_p(x)-\theta(p)^2=\tau^f_p(x)+\big(\Pb_p(0\lr\infty,x\lr\infty)-\theta(p)^2\big)$. Sharp asymptotics of the first term are known in the axial direction~\cite[Theorem~A]{CIL09}; the argument stops at the second term, for which comparable asymptotics would be needed.
+
+\item Does the componentwise monotonicity of~\cite[Conjecture~1]{KR25} hold on $\Z^2$ in its first non-axial cases, for instance $t_p((1,1))\ge t_p((2,1))$ for all $p$? Theorem~\ref{thm:near} covers the comparisons of $e$ with every other vertex, and Theorem~\ref{thm:axial2} the comparison of $2e$ with $3e$. The free-versus-wired comparison of Section~\ref{sec:certificates} works for $e$ because $t_p(e)\ge p$ leaves room for the boundary error. For two vertices away from the origin we expect the difference to be smaller than the free--wired gap of any box that the programs can treat near $p=1/2$. The signed observable of Sections~\ref{sec:face} and~\ref{sec:four} can be set up for any four sites whose pairs realise the two displacements, for example $(0,0)$, $(1,1)$, $(2,1)$, $(3,0)$ for $(1,1)$ against $(2,1)$, but we have not computed the corresponding tables, and we do not know whether the coefficient criterion holds for them.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The coefficient tables are in the directory \code{data/} and the programs in the directory \code{code/} that accompany this paper. The file \code{code/README.md} lists each script, what it checks and how to run it. The source of this paper, the programs and the tables are in the repository \url{https://github.com/yspennstate/planar-bond-percolation-connection-inequalities}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:near} and~\ref{thm:axial2}, Propositions~\ref{prop:witness} and~\ref{prop:subcritical}, the coefficient tables and the programs that compute and check them were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the independent table check of Remark~\ref{rem:independent}. No proof assistant was used. The axial question is due to van den Berg, as reported in~\cite{dLPS15}; the graph-distance formulation (the monotonic property) is that of Campos and de Lima~\cite{CdL26}; the componentwise conjecture is recorded by K\"onig and Richthammer~\cite{KR25}; the strict convexity used in Proposition~\ref{prop:subcritical} is due to Campanino, Ioffe and Velenik~\cite{CIV08}, and $p_c=1/2$ to Kesten~\cite{Kes80}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{CIL09}
+M.~Campanino, D.~Ioffe and O.~Louidor,
+\emph{Finite connections for supercritical Bernoulli bond percolation in 2D},
+Markov Process.\ Related Fields \textbf{16} (2010), no.~2, 225--266; arXiv:0910.1831v1.
+
+\bibitem{CIV08}
+M.~Campanino, D.~Ioffe and Y.~Velenik,
+\emph{Fluctuation theory of connectivities for subcritical random cluster models},
+Ann.\ Probab.\ \textbf{36} (2008), no.~4, 1287--1321. \url{https://doi.org/10.1214/07-AOP359}
+
+\bibitem{CdL26}
+A.~M.~Campos and B.~N.~B.~de Lima,
+\emph{The probability of connection between two vertices cannot be monotone with the distance for Bernoulli percolation on transitive graphs},
+preprint, 2026, arXiv:2601.00291v1.
+
+\bibitem{dLPS15}
+B.~N.~B.~de Lima, A.~Procacci and R.~Sanchis,
+\emph{A remark on monotonicity in Bernoulli bond percolation},
+J.\ Stat.\ Phys.\ \textbf{160} (2015), no.~5, 1244--1248. \url{https://doi.org/10.1007/s10955-015-1284-z}
+
+\bibitem{DKKMO}
+H.~Duminil-Copin, K.~K.~Kozlowski, D.~Krachun, I.~Manolescu and M.~Oulamara,
+\emph{Rotational invariance in critical planar lattice models},
+preprint, 2020, arXiv:2012.11672v2.
+
+\bibitem{GPZ25}
+N.~Gladkov, I.~Pak and A.~Zimin,
+\emph{The bunkbed conjecture is false},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{122} (2025), no.~24, e2420725122. \url{https://doi.org/10.1073/pnas.2420725122}
+
+\bibitem{Kes80}
+H.~Kesten,
+\emph{The critical probability of bond percolation on the square lattice equals $\frac12$},
+Comm.\ Math.\ Phys.\ \textbf{74} (1980), no.~1, 41--59. \url{https://doi.org/10.1007/BF01197577}
+
+\bibitem{KR25}
+P.~K\"onig and T.~Richthammer,
+\emph{Monotonicity properties for Bernoulli percolation on layered graphs: a Markov chain approach},
+Stochastic Process.\ Appl.\ \textbf{181} (2025), 104549. \url{https://doi.org/10.1016/j.spa.2024.104549}; numbering as in arXiv:2207.13173v1.
+
+\bibitem{KR22}
+P.~K\"onig and T.~Richthammer,
+\emph{Monotonicity of Markov chain transition probabilities via quasi-stationarity: an application to Bernoulli percolation on $C_k\times\mathbb Z$},
+preprint, 2022, arXiv:2207.13314v2.
+
+\bibitem{LT21}
+B.~Lees and L.~Taggi,
+\emph{Site-monotonicity properties for reflection positive measures with applications to quantum spin systems},
+J.\ Stat.\ Phys.\ \textbf{183} (2021), no.~3, 38. \url{https://doi.org/10.1007/s10955-021-02778-2}; numbering as in arXiv:2002.12666v1.
+
+\bibitem{MP09}
+A.~Maurer and M.~Pontil,
+\emph{Empirical Bernstein bounds and sample variance penalization},
+in: Proceedings of the 22nd Conference on Learning Theory (COLT 2009); arXiv:0907.3740v1.
+
+\bibitem{Ri22}
+T.~Richthammer,
+\emph{Comparing the number of infected vertices in two symmetric sets for Bernoulli percolation (and other random partitions)},
+preprint, 2022, arXiv:2204.12183v2.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

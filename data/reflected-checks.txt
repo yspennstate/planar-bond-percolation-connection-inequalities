@@ -1,0 +1,2 @@
+signed curve degree 292 certification degree 292 minimum after division by endpoint factors 0.8710296796
+signed curve degree 292 certification degree 400 minimum after division by endpoint factors 1

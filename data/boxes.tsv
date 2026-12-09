@@ -1,0 +1,12 @@
+name	width	height	x1	y1	x2	y2	boundary	method	cut	passes
+near-10x17	10	17	4	8	5	8	free	components	9	1
+two-11x17	11	17	4	8	6	8	wired	components	10	1
+three-9x15	9	15	2	7	5	7	wired	components	8	1
+arm-8x15	8	15	0	7	2	7	wired	components	7	1
+offset-21-9x15	9	15	3	6	5	7	wired	frontier	-	1
+offset-22-9x15	9	15	3	6	5	8	wired	frontier	-	1
+offset-31-9x15	9	15	2	6	5	7	wired	frontier	-	1
+offset-32-9x15	9	15	2	6	5	8	wired	frontier	-	1
+offset-33-9x15	9	15	2	5	5	8	wired	frontier	-	1
+diag-11x21	11	21	4	10	5	9	wired	components	4	1
+near-12x21	12	21	5	10	6	10	free	components	11	5

@@ -1,0 +1,52 @@
+# Independent check of the coefficient tables with code/sweep_mod.cpp (values modulo P = 2^61-1)
+# run 2026-12-08; build: g++ -O2 -std=c++17 code/sweep_mod.cpp -o sweep_mod
+#
+# 1. python3 -I code/test_sweep_mod.py ./sweep_mod  (brute force over all edge subsets, 2 random points per case)
+agree 3 3 free2 [(1, 1), (2, 1)]
+agree 3 4 free2 [(0, 0), (2, 3)]
+agree 4 3 wired2 [(1, 1), (2, 1)]
+agree 3 4 wired2 [(1, 1), (1, 2)]
+agree 4 3 wired2 [(0, 1), (2, 1)]
+agree 2 5 free2 [(0, 1), (1, 3)]
+agree 3 4 face [(1, 1), (2, 1), (2, 2), (1, 2)]
+agree 4 3 face [(1, 0), (2, 0), (2, 1), (1, 1)]
+agree 3 4 four [(1, 0), (1, 1), (1, 2), (1, 3)]
+agree 2 6 four [(0, 0), (0, 2), (0, 3), (0, 5)]
+agree 3 5 four [(1, 0), (1, 1), (1, 3), (1, 4)]
+agree 4 3 four [(0, 1), (1, 1), (2, 2), (3, 1)]
+#
+# 2. python3 -I code/verify_tables_mod.py ./sweep_mod <names> --points K  (seeds 8122026, 11, 12, 13)
+# name	box	score	edges	odds s	result	time
+face-4x4	4x4	face	E=24	t=1793673709085447308	agree	0.0s
+face-4x4	4x4	face	E=24	t=209298919338082360	agree	0.0s
+face-4x4	4x4	face	E=24	t=1278181417411326702	agree	0.0s
+face-4x6	4x6	face	E=38	t=782669048950615846	agree	0.0s
+face-4x6	4x6	face	E=38	t=674470999893345460	agree	0.0s
+face-4x6	4x6	face	E=38	t=1087263997911211551	agree	0.0s
+arm-8x15	8x15	wired2	E=217	t=1778126711329106072	agree	0.5s
+arm-8x15	8x15	wired2	E=217	t=1599485987383175111	agree	0.5s
+arm-8x15	8x15	wired2	E=217	t=593243928201357262	agree	0.5s
+three-9x15	9x15	wired2	E=246	t=123235754853667262	agree	11.7s
+three-9x15	9x15	wired2	E=246	t=1091441908398761243	agree	12.2s
+three-9x15	9x15	wired2	E=246	t=1056754456461240885	agree	11.3s
+offset-21-9x15	9x15	wired2	E=246	t=2145017076945575540	agree	11.6s
+offset-21-9x15	9x15	wired2	E=246	t=597549793529485978	agree	11.6s
+offset-21-9x15	9x15	wired2	E=246	t=900093244094708533	agree	11.8s
+offset-22-9x15	9x15	wired2	E=246	t=365068998531634312	agree	9.9s
+offset-22-9x15	9x15	wired2	E=246	t=2045823934868042152	agree	9.7s
+offset-22-9x15	9x15	wired2	E=246	t=389236793613717765	agree	10.0s
+offset-31-9x15	9x15	wired2	E=246	t=901715243868352164	agree	13.0s
+offset-31-9x15	9x15	wired2	E=246	t=1198451255406996131	agree	12.5s
+offset-31-9x15	9x15	wired2	E=246	t=1415926029853195601	agree	12.5s
+offset-32-9x15	9x15	wired2	E=246	t=310829975433384601	agree	10.6s
+offset-32-9x15	9x15	wired2	E=246	t=1714354219285562348	agree	9.1s
+offset-32-9x15	9x15	wired2	E=246	t=194154191552515678	agree	11.2s
+offset-33-9x15	9x15	wired2	E=246	t=579258303816102625	agree	13.7s
+offset-33-9x15	9x15	wired2	E=246	t=1404701639231791235	agree	10.6s
+offset-33-9x15	9x15	wired2	E=246	t=346669198378609893	agree	11.7s
+reflect-2-7x23	7x23	four	E=292	t=1996265792845325679	agree	129.3s
+reflect-2-7x23	7x23	four	E=292	t=1975791563947458089	agree	139.2s
+near-10x17	10x17	free2	E=313	t=620260130746627808	agree	21.1s
+two-11x17	11x17	wired2	E=346	t=1220092498132606510	agree	531.0s
+diag-11x21	11x21	wired2	E=430	t=670441582814454141	agree	398.2s
+near-12x21	12x21	free2	E=471	t=2097256761490477390	agree	613.3s
